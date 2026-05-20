@@ -1,0 +1,19 @@
+[2026-05-18T18:34:12.535+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: pg_to_s3.build_orders_mart manual__2026-05-18T18:34:11.903386+00:00 [queued]>
+[2026-05-18T18:34:12.539+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: pg_to_s3.build_orders_mart manual__2026-05-18T18:34:11.903386+00:00 [queued]>
+[2026-05-18T18:34:12.539+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 1
+[2026-05-18T18:34:12.544+0000] {taskinstance.py:2191} INFO - Executing <Task(BashOperator): build_orders_mart> on 2026-05-18 18:34:11.903386+00:00
+[2026-05-18T18:34:12.546+0000] {standard_task_runner.py:60} INFO - Started process 400 to run task
+[2026-05-18T18:34:12.547+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'pg_to_s3', 'build_orders_mart', 'manual__2026-05-18T18:34:11.903386+00:00', '--job-id', '6', '--raw', '--subdir', 'DAGS_FOLDER/pg_to_s3_transfer.py', '--cfg-path', '/tmp/tmp8smasda8']
+[2026-05-18T18:34:12.548+0000] {standard_task_runner.py:88} INFO - Job 6: Subtask build_orders_mart
+[2026-05-18T18:34:12.567+0000] {task_command.py:423} INFO - Running <TaskInstance: pg_to_s3.build_orders_mart manual__2026-05-18T18:34:11.903386+00:00 [running]> on host 04da17e5da2e
+[2026-05-18T18:34:12.600+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='pg_to_s3' AIRFLOW_CTX_TASK_ID='build_orders_mart' AIRFLOW_CTX_EXECUTION_DATE='2026-05-18T18:34:11.903386+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-05-18T18:34:11.903386+00:00'
+[2026-05-18T18:34:12.601+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-05-18T18:34:12.601+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', '\n        cd /opt/*** &&         /opt/spark/bin/spark-submit           --master local[*]           --jars /opt/spark/jars/postgresql.jar           /opt/***/spark/jobs/pg_to_s3_transfer.py\n        ']
+[2026-05-18T18:34:12.604+0000] {subprocess.py:86} INFO - Output:
+[2026-05-18T18:34:13.175+0000] {subprocess.py:93} INFO - 26/05/18 18:34:13 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[2026-05-18T18:34:13.934+0000] {subprocess.py:93} INFO - 26/05/18 18:34:13 INFO ShutdownHookManager: Shutdown hook called
+[2026-05-18T18:34:13.934+0000] {subprocess.py:93} INFO - 26/05/18 18:34:13 INFO ShutdownHookManager: Deleting directory /tmp/spark-a4c74039-fe13-4987-b0e0-68cc4c004f78
+[2026-05-18T18:34:13.946+0000] {subprocess.py:97} INFO - Command exited with return code 0
+[2026-05-18T18:34:13.958+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=pg_to_s3, task_id=build_orders_mart, execution_date=20260518T183411, start_date=20260518T183412, end_date=20260518T183413
+[2026-05-18T18:34:13.965+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2026-05-18T18:34:13.973+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check

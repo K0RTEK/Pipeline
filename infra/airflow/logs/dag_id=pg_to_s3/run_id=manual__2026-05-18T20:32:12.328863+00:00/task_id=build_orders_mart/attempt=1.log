@@ -1,0 +1,82 @@
+[2026-05-18T20:32:12.928+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: pg_to_s3.build_orders_mart manual__2026-05-18T20:32:12.328863+00:00 [queued]>
+[2026-05-18T20:32:12.932+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: pg_to_s3.build_orders_mart manual__2026-05-18T20:32:12.328863+00:00 [queued]>
+[2026-05-18T20:32:12.933+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 1
+[2026-05-18T20:32:12.938+0000] {taskinstance.py:2191} INFO - Executing <Task(BashOperator): build_orders_mart> on 2026-05-18 20:32:12.328863+00:00
+[2026-05-18T20:32:12.940+0000] {standard_task_runner.py:60} INFO - Started process 237 to run task
+[2026-05-18T20:32:12.942+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'pg_to_s3', 'build_orders_mart', 'manual__2026-05-18T20:32:12.328863+00:00', '--job-id', '31', '--raw', '--subdir', 'DAGS_FOLDER/pg_to_s3_transfer.py', '--cfg-path', '/tmp/tmpexqzfdm8']
+[2026-05-18T20:32:12.943+0000] {standard_task_runner.py:88} INFO - Job 31: Subtask build_orders_mart
+[2026-05-18T20:32:12.964+0000] {task_command.py:423} INFO - Running <TaskInstance: pg_to_s3.build_orders_mart manual__2026-05-18T20:32:12.328863+00:00 [running]> on host 0085b74eecb0
+[2026-05-18T20:32:13.000+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='pg_to_s3' AIRFLOW_CTX_TASK_ID='build_orders_mart' AIRFLOW_CTX_EXECUTION_DATE='2026-05-18T20:32:12.328863+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-05-18T20:32:12.328863+00:00'
+[2026-05-18T20:32:13.001+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-05-18T20:32:13.001+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', '\n        cd /opt/*** &&         /opt/spark/bin/spark-submit           --master local[*]           --jars /opt/spark/jars/postgresql.jar           /opt/***/spark/jobs/pg_to_s3_transfer.py\n        ']
+[2026-05-18T20:32:13.005+0000] {subprocess.py:86} INFO - Output:
+[2026-05-18T20:32:13.673+0000] {subprocess.py:93} INFO - 26/05/18 20:32:13 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[2026-05-18T20:32:14.362+0000] {subprocess.py:93} INFO - 26/05/18 20:32:14 INFO SparkContext: Running Spark version 3.5.8
+[2026-05-18T20:32:14.363+0000] {subprocess.py:93} INFO - 26/05/18 20:32:14 INFO SparkContext: OS info Linux, 6.10.14-linuxkit, aarch64
+[2026-05-18T20:32:14.363+0000] {subprocess.py:93} INFO - 26/05/18 20:32:14 INFO SparkContext: Java version 17.0.18
+[2026-05-18T20:32:14.372+0000] {subprocess.py:93} INFO - 26/05/18 20:32:14 INFO ResourceUtils: ==============================================================
+[2026-05-18T20:32:14.372+0000] {subprocess.py:93} INFO - 26/05/18 20:32:14 INFO ResourceUtils: No custom resources configured for spark.driver.
+[2026-05-18T20:32:14.372+0000] {subprocess.py:93} INFO - 26/05/18 20:32:14 INFO ResourceUtils: ==============================================================
+[2026-05-18T20:32:14.372+0000] {subprocess.py:93} INFO - 26/05/18 20:32:14 INFO SparkContext: Submitted application: ML
+[2026-05-18T20:32:14.378+0000] {subprocess.py:93} INFO - 26/05/18 20:32:14 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 2048, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+[2026-05-18T20:32:14.381+0000] {subprocess.py:93} INFO - 26/05/18 20:32:14 INFO ResourceProfile: Limiting resource is cpu
+[2026-05-18T20:32:14.381+0000] {subprocess.py:93} INFO - 26/05/18 20:32:14 INFO ResourceProfileManager: Added ResourceProfile id: 0
+[2026-05-18T20:32:14.405+0000] {subprocess.py:93} INFO - 26/05/18 20:32:14 INFO SecurityManager: Changing view acls to: ***
+[2026-05-18T20:32:14.406+0000] {subprocess.py:93} INFO - 26/05/18 20:32:14 INFO SecurityManager: Changing modify acls to: ***
+[2026-05-18T20:32:14.410+0000] {subprocess.py:93} INFO - 26/05/18 20:32:14 INFO SecurityManager: Changing view acls groups to:
+[2026-05-18T20:32:14.410+0000] {subprocess.py:93} INFO - 26/05/18 20:32:14 INFO SecurityManager: Changing modify acls groups to:
+[2026-05-18T20:32:14.410+0000] {subprocess.py:93} INFO - 26/05/18 20:32:14 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: ***; groups with view permissions: EMPTY; users with modify permissions: ***; groups with modify permissions: EMPTY
+[2026-05-18T20:32:14.489+0000] {subprocess.py:93} INFO - 26/05/18 20:32:14 INFO Utils: Successfully started service 'sparkDriver' on port 34825.
+[2026-05-18T20:32:14.502+0000] {subprocess.py:93} INFO - 26/05/18 20:32:14 INFO SparkEnv: Registering MapOutputTracker
+[2026-05-18T20:32:14.514+0000] {subprocess.py:93} INFO - 26/05/18 20:32:14 INFO SparkEnv: Registering BlockManagerMaster
+[2026-05-18T20:32:14.520+0000] {subprocess.py:93} INFO - 26/05/18 20:32:14 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+[2026-05-18T20:32:14.520+0000] {subprocess.py:93} INFO - 26/05/18 20:32:14 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+[2026-05-18T20:32:14.522+0000] {subprocess.py:93} INFO - 26/05/18 20:32:14 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+[2026-05-18T20:32:14.529+0000] {subprocess.py:93} INFO - 26/05/18 20:32:14 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-8e6db8c0-525a-47d4-bcad-d0d09e32e681
+[2026-05-18T20:32:14.534+0000] {subprocess.py:93} INFO - 26/05/18 20:32:14 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+[2026-05-18T20:32:14.539+0000] {subprocess.py:93} INFO - 26/05/18 20:32:14 INFO SparkEnv: Registering OutputCommitCoordinator
+[2026-05-18T20:32:14.579+0000] {subprocess.py:93} INFO - 26/05/18 20:32:14 INFO JettyUtils: Start Jetty 127.0.0.1:4040 for SparkUI
+[2026-05-18T20:32:14.603+0000] {subprocess.py:93} INFO - 26/05/18 20:32:14 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+[2026-05-18T20:32:14.615+0000] {subprocess.py:93} INFO - 26/05/18 20:32:14 INFO SparkContext: Added JAR file:///opt/spark/jars/postgresql.jar at spark://localhost:34825/jars/postgresql.jar with timestamp 1779136334360
+[2026-05-18T20:32:14.636+0000] {subprocess.py:93} INFO - 26/05/18 20:32:14 INFO Executor: Starting executor ID driver on host localhost
+[2026-05-18T20:32:14.639+0000] {subprocess.py:93} INFO - 26/05/18 20:32:14 INFO Executor: OS info Linux, 6.10.14-linuxkit, aarch64
+[2026-05-18T20:32:14.640+0000] {subprocess.py:93} INFO - 26/05/18 20:32:14 INFO Executor: Java version 17.0.18
+[2026-05-18T20:32:14.640+0000] {subprocess.py:93} INFO - 26/05/18 20:32:14 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+[2026-05-18T20:32:14.643+0000] {subprocess.py:93} INFO - 26/05/18 20:32:14 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@653d55fa for default.
+[2026-05-18T20:32:14.643+0000] {subprocess.py:93} INFO - 26/05/18 20:32:14 INFO Executor: Fetching spark://localhost:34825/jars/postgresql.jar with timestamp 1779136334360
+[2026-05-18T20:32:14.658+0000] {subprocess.py:93} INFO - 26/05/18 20:32:14 INFO TransportClientFactory: Successfully created connection to localhost/127.0.0.1:34825 after 8 ms (0 ms spent in bootstraps)
+[2026-05-18T20:32:14.660+0000] {subprocess.py:93} INFO - 26/05/18 20:32:14 INFO Utils: Fetching spark://localhost:34825/jars/postgresql.jar to /tmp/spark-802518a9-2d21-4d96-818b-9916ac214874/userFiles-dfd12f46-a310-43cc-bbf2-59e7b5d95713/fetchFileTemp18295115656122888175.tmp
+[2026-05-18T20:32:14.673+0000] {subprocess.py:93} INFO - 26/05/18 20:32:14 INFO Executor: Adding file:/tmp/spark-802518a9-2d21-4d96-818b-9916ac214874/userFiles-dfd12f46-a310-43cc-bbf2-59e7b5d95713/postgresql.jar to class loader default
+[2026-05-18T20:32:14.676+0000] {subprocess.py:93} INFO - 26/05/18 20:32:14 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 39089.
+[2026-05-18T20:32:14.677+0000] {subprocess.py:93} INFO - 26/05/18 20:32:14 INFO NettyBlockTransferService: Server created on localhost:39089
+[2026-05-18T20:32:14.677+0000] {subprocess.py:93} INFO - 26/05/18 20:32:14 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+[2026-05-18T20:32:14.678+0000] {subprocess.py:93} INFO - 26/05/18 20:32:14 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, localhost, 39089, None)
+[2026-05-18T20:32:14.679+0000] {subprocess.py:93} INFO - 26/05/18 20:32:14 INFO BlockManagerMasterEndpoint: Registering block manager localhost:39089 with 434.4 MiB RAM, BlockManagerId(driver, localhost, 39089, None)
+[2026-05-18T20:32:14.680+0000] {subprocess.py:93} INFO - 26/05/18 20:32:14 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, localhost, 39089, None)
+[2026-05-18T20:32:14.681+0000] {subprocess.py:93} INFO - 26/05/18 20:32:14 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, localhost, 39089, None)
+[2026-05-18T20:32:14.831+0000] {subprocess.py:93} INFO - Processing table: deliveries
+[2026-05-18T20:32:16.914+0000] {subprocess.py:93} INFO - 26/05/18 20:32:16 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+[2026-05-18T20:32:18.432+0000] {subprocess.py:93} INFO - Note: could not truncate deliveries_daily: relation "deliveries_daily" does not exist
+[2026-05-18T20:32:18.433+0000] {subprocess.py:93} INFO - 
+[2026-05-18T20:32:19.212+0000] {subprocess.py:93} INFO - Written to PostgreSQL marts.deliveries_daily
+[2026-05-18T20:32:19.213+0000] {subprocess.py:93} INFO - Processing table: wells
+[2026-05-18T20:32:19.413+0000] {subprocess.py:93} INFO - Processing table: production
+[2026-05-18T20:32:20.787+0000] {subprocess.py:93} INFO - Note: could not truncate production_daily: relation "production_daily" does not exist
+[2026-05-18T20:32:20.787+0000] {subprocess.py:93} INFO - 
+[2026-05-18T20:32:20.929+0000] {subprocess.py:93} INFO - Written to PostgreSQL marts.production_daily
+[2026-05-18T20:32:20.929+0000] {subprocess.py:93} INFO - Processing table: well_telemetry
+[2026-05-18T20:32:21.572+0000] {subprocess.py:93} INFO - Note: could not truncate well_telemetry_daily: relation "well_telemetry_daily" does not exist
+[2026-05-18T20:32:21.576+0000] {subprocess.py:93} INFO - 
+[2026-05-18T20:32:21.707+0000] {subprocess.py:93} INFO - Written to PostgreSQL marts.well_telemetry_daily
+[2026-05-18T20:32:21.708+0000] {subprocess.py:93} INFO - Processing table: well_targets
+[2026-05-18T20:32:22.285+0000] {subprocess.py:93} INFO - Processing table: pumps
+[2026-05-18T20:32:22.377+0000] {subprocess.py:93} INFO - Processing table: pump_sensors
+[2026-05-18T20:32:23.064+0000] {subprocess.py:93} INFO - Processing table: pump_failures
+[2026-05-18T20:32:23.147+0000] {subprocess.py:93} INFO - Processing table: drivers
+[2026-05-18T20:32:23.229+0000] {subprocess.py:93} INFO - Processing table: vehicles
+[2026-05-18T20:32:23.321+0000] {subprocess.py:93} INFO - Processing table: oil_stations
+[2026-05-18T20:32:23.425+0000] {subprocess.py:93} INFO - [[34m2026-05-18T20:32:23.424+0000[0m] {[34mclientserver.py:[0m543} INFO[0m - Closing down clientserver connection[0m
+[2026-05-18T20:32:23.613+0000] {subprocess.py:97} INFO - Command exited with return code 0
+[2026-05-18T20:32:23.625+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=pg_to_s3, task_id=build_orders_mart, execution_date=20260518T203212, start_date=20260518T203212, end_date=20260518T203223
+[2026-05-18T20:32:23.635+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2026-05-18T20:32:23.641+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check

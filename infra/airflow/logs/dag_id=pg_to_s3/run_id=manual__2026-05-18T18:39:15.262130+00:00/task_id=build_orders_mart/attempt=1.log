@@ -1,0 +1,153 @@
+[2026-05-18T18:39:15.632+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: pg_to_s3.build_orders_mart manual__2026-05-18T18:39:15.262130+00:00 [queued]>
+[2026-05-18T18:39:15.636+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: pg_to_s3.build_orders_mart manual__2026-05-18T18:39:15.262130+00:00 [queued]>
+[2026-05-18T18:39:15.636+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 1
+[2026-05-18T18:39:15.641+0000] {taskinstance.py:2191} INFO - Executing <Task(BashOperator): build_orders_mart> on 2026-05-18 18:39:15.262130+00:00
+[2026-05-18T18:39:15.643+0000] {standard_task_runner.py:60} INFO - Started process 894 to run task
+[2026-05-18T18:39:15.644+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'pg_to_s3', 'build_orders_mart', 'manual__2026-05-18T18:39:15.262130+00:00', '--job-id', '12', '--raw', '--subdir', 'DAGS_FOLDER/pg_to_s3_transfer.py', '--cfg-path', '/tmp/tmpcjysdpuj']
+[2026-05-18T18:39:15.646+0000] {standard_task_runner.py:88} INFO - Job 12: Subtask build_orders_mart
+[2026-05-18T18:39:15.668+0000] {task_command.py:423} INFO - Running <TaskInstance: pg_to_s3.build_orders_mart manual__2026-05-18T18:39:15.262130+00:00 [running]> on host 04da17e5da2e
+[2026-05-18T18:39:15.703+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='pg_to_s3' AIRFLOW_CTX_TASK_ID='build_orders_mart' AIRFLOW_CTX_EXECUTION_DATE='2026-05-18T18:39:15.262130+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-05-18T18:39:15.262130+00:00'
+[2026-05-18T18:39:15.704+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-05-18T18:39:15.704+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', '\n        cd /opt/*** &&         /opt/spark/bin/spark-submit           --master local[*]           --jars /opt/spark/jars/postgresql.jar           /opt/***/spark/jobs/pg_to_s3_transfer.py\n        ']
+[2026-05-18T18:39:15.707+0000] {subprocess.py:86} INFO - Output:
+[2026-05-18T18:39:16.321+0000] {subprocess.py:93} INFO - 26/05/18 18:39:16 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[2026-05-18T18:39:16.951+0000] {subprocess.py:93} INFO - === Starting transfer_data ===
+[2026-05-18T18:39:16.953+0000] {subprocess.py:93} INFO - Imports successful
+[2026-05-18T18:39:16.985+0000] {subprocess.py:93} INFO - 26/05/18 18:39:16 INFO SparkContext: Running Spark version 3.5.8
+[2026-05-18T18:39:16.986+0000] {subprocess.py:93} INFO - 26/05/18 18:39:16 INFO SparkContext: OS info Linux, 6.10.14-linuxkit, aarch64
+[2026-05-18T18:39:16.986+0000] {subprocess.py:93} INFO - 26/05/18 18:39:16 INFO SparkContext: Java version 17.0.18
+[2026-05-18T18:39:16.997+0000] {subprocess.py:93} INFO - 26/05/18 18:39:16 INFO ResourceUtils: ==============================================================
+[2026-05-18T18:39:16.997+0000] {subprocess.py:93} INFO - 26/05/18 18:39:16 INFO ResourceUtils: No custom resources configured for spark.driver.
+[2026-05-18T18:39:16.997+0000] {subprocess.py:93} INFO - 26/05/18 18:39:16 INFO ResourceUtils: ==============================================================
+[2026-05-18T18:39:16.997+0000] {subprocess.py:93} INFO - 26/05/18 18:39:16 INFO SparkContext: Submitted application: ML
+[2026-05-18T18:39:17.004+0000] {subprocess.py:93} INFO - 26/05/18 18:39:17 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 2048, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+[2026-05-18T18:39:17.008+0000] {subprocess.py:93} INFO - 26/05/18 18:39:17 INFO ResourceProfile: Limiting resource is cpu
+[2026-05-18T18:39:17.008+0000] {subprocess.py:93} INFO - 26/05/18 18:39:17 INFO ResourceProfileManager: Added ResourceProfile id: 0
+[2026-05-18T18:39:17.030+0000] {subprocess.py:93} INFO - 26/05/18 18:39:17 INFO SecurityManager: Changing view acls to: ***
+[2026-05-18T18:39:17.031+0000] {subprocess.py:93} INFO - 26/05/18 18:39:17 INFO SecurityManager: Changing modify acls to: ***
+[2026-05-18T18:39:17.031+0000] {subprocess.py:93} INFO - 26/05/18 18:39:17 INFO SecurityManager: Changing view acls groups to:
+[2026-05-18T18:39:17.031+0000] {subprocess.py:93} INFO - 26/05/18 18:39:17 INFO SecurityManager: Changing modify acls groups to:
+[2026-05-18T18:39:17.031+0000] {subprocess.py:93} INFO - 26/05/18 18:39:17 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: ***; groups with view permissions: EMPTY; users with modify permissions: ***; groups with modify permissions: EMPTY
+[2026-05-18T18:39:17.113+0000] {subprocess.py:93} INFO - 26/05/18 18:39:17 INFO Utils: Successfully started service 'sparkDriver' on port 43787.
+[2026-05-18T18:39:17.127+0000] {subprocess.py:93} INFO - 26/05/18 18:39:17 INFO SparkEnv: Registering MapOutputTracker
+[2026-05-18T18:39:17.140+0000] {subprocess.py:93} INFO - 26/05/18 18:39:17 INFO SparkEnv: Registering BlockManagerMaster
+[2026-05-18T18:39:17.147+0000] {subprocess.py:93} INFO - 26/05/18 18:39:17 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+[2026-05-18T18:39:17.147+0000] {subprocess.py:93} INFO - 26/05/18 18:39:17 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+[2026-05-18T18:39:17.149+0000] {subprocess.py:93} INFO - 26/05/18 18:39:17 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+[2026-05-18T18:39:17.160+0000] {subprocess.py:93} INFO - 26/05/18 18:39:17 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-6f3aab42-7016-402c-806c-1ab55d1ca526
+[2026-05-18T18:39:17.169+0000] {subprocess.py:93} INFO - 26/05/18 18:39:17 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+[2026-05-18T18:39:17.175+0000] {subprocess.py:93} INFO - 26/05/18 18:39:17 INFO SparkEnv: Registering OutputCommitCoordinator
+[2026-05-18T18:39:17.220+0000] {subprocess.py:93} INFO - 26/05/18 18:39:17 INFO JettyUtils: Start Jetty 127.0.0.1:4040 for SparkUI
+[2026-05-18T18:39:17.254+0000] {subprocess.py:93} INFO - 26/05/18 18:39:17 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+[2026-05-18T18:39:17.268+0000] {subprocess.py:93} INFO - 26/05/18 18:39:17 INFO SparkContext: Added JAR file:///opt/spark/jars/postgresql.jar at spark://localhost:43787/jars/postgresql.jar with timestamp 1779129556982
+[2026-05-18T18:39:17.291+0000] {subprocess.py:93} INFO - 26/05/18 18:39:17 INFO Executor: Starting executor ID driver on host localhost
+[2026-05-18T18:39:17.292+0000] {subprocess.py:93} INFO - 26/05/18 18:39:17 INFO Executor: OS info Linux, 6.10.14-linuxkit, aarch64
+[2026-05-18T18:39:17.292+0000] {subprocess.py:93} INFO - 26/05/18 18:39:17 INFO Executor: Java version 17.0.18
+[2026-05-18T18:39:17.293+0000] {subprocess.py:93} INFO - 26/05/18 18:39:17 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+[2026-05-18T18:39:17.294+0000] {subprocess.py:93} INFO - 26/05/18 18:39:17 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@6ad262cc for default.
+[2026-05-18T18:39:17.297+0000] {subprocess.py:93} INFO - 26/05/18 18:39:17 INFO Executor: Fetching spark://localhost:43787/jars/postgresql.jar with timestamp 1779129556982
+[2026-05-18T18:39:17.316+0000] {subprocess.py:93} INFO - 26/05/18 18:39:17 INFO TransportClientFactory: Successfully created connection to localhost/127.0.0.1:43787 after 8 ms (0 ms spent in bootstraps)
+[2026-05-18T18:39:17.318+0000] {subprocess.py:93} INFO - 26/05/18 18:39:17 INFO Utils: Fetching spark://localhost:43787/jars/postgresql.jar to /tmp/spark-004ad49c-a10d-4a08-ac09-38063572f4f2/userFiles-cd2ccb86-a7ee-438f-88f5-136d034564dc/fetchFileTemp14164021240484569913.tmp
+[2026-05-18T18:39:17.336+0000] {subprocess.py:93} INFO - 26/05/18 18:39:17 INFO Executor: Adding file:/tmp/spark-004ad49c-a10d-4a08-ac09-38063572f4f2/userFiles-cd2ccb86-a7ee-438f-88f5-136d034564dc/postgresql.jar to class loader default
+[2026-05-18T18:39:17.340+0000] {subprocess.py:93} INFO - 26/05/18 18:39:17 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 44031.
+[2026-05-18T18:39:17.340+0000] {subprocess.py:93} INFO - 26/05/18 18:39:17 INFO NettyBlockTransferService: Server created on localhost:44031
+[2026-05-18T18:39:17.341+0000] {subprocess.py:93} INFO - 26/05/18 18:39:17 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+[2026-05-18T18:39:17.342+0000] {subprocess.py:93} INFO - 26/05/18 18:39:17 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, localhost, 44031, None)
+[2026-05-18T18:39:17.344+0000] {subprocess.py:93} INFO - 26/05/18 18:39:17 INFO BlockManagerMasterEndpoint: Registering block manager localhost:44031 with 434.4 MiB RAM, BlockManagerId(driver, localhost, 44031, None)
+[2026-05-18T18:39:17.345+0000] {subprocess.py:93} INFO - 26/05/18 18:39:17 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, localhost, 44031, None)
+[2026-05-18T18:39:17.345+0000] {subprocess.py:93} INFO - 26/05/18 18:39:17 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, localhost, 44031, None)
+[2026-05-18T18:39:17.491+0000] {subprocess.py:93} INFO - Spark session created
+[2026-05-18T18:39:18.726+0000] {subprocess.py:93} INFO - Read 5 rows from raw.drivers
+[2026-05-18T18:39:18.751+0000] {subprocess.py:93} INFO - ERROR: An error occurred while calling o63.save.
+[2026-05-18T18:39:18.752+0000] {subprocess.py:93} INFO - : java.lang.RuntimeException: java.lang.ClassNotFoundException: Class org.apache.hadoop.fs.s3a.S3AFileSystem not found
+[2026-05-18T18:39:18.755+0000] {subprocess.py:93} INFO - 	at org.apache.hadoop.conf.Configuration.getClass(Configuration.java:2688)
+[2026-05-18T18:39:18.755+0000] {subprocess.py:93} INFO - 	at org.apache.hadoop.fs.FileSystem.getFileSystemClass(FileSystem.java:3431)
+[2026-05-18T18:39:18.755+0000] {subprocess.py:93} INFO - 	at org.apache.hadoop.fs.FileSystem.createFileSystem(FileSystem.java:3466)
+[2026-05-18T18:39:18.755+0000] {subprocess.py:93} INFO - 	at org.apache.hadoop.fs.FileSystem.access$300(FileSystem.java:174)
+[2026-05-18T18:39:18.755+0000] {subprocess.py:93} INFO - 	at org.apache.hadoop.fs.FileSystem$Cache.getInternal(FileSystem.java:3574)
+[2026-05-18T18:39:18.755+0000] {subprocess.py:93} INFO - 	at org.apache.hadoop.fs.FileSystem$Cache.get(FileSystem.java:3521)
+[2026-05-18T18:39:18.755+0000] {subprocess.py:93} INFO - 	at org.apache.hadoop.fs.FileSystem.get(FileSystem.java:540)
+[2026-05-18T18:39:18.756+0000] {subprocess.py:93} INFO - 	at org.apache.hadoop.fs.Path.getFileSystem(Path.java:365)
+[2026-05-18T18:39:18.756+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.datasources.DataSource.planForWritingFileFormat(DataSource.scala:454)
+[2026-05-18T18:39:18.756+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.datasources.DataSource.planForWriting(DataSource.scala:530)
+[2026-05-18T18:39:18.756+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.DataFrameWriter.saveToV1Source(DataFrameWriter.scala:391)
+[2026-05-18T18:39:18.756+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.DataFrameWriter.saveInternal(DataFrameWriter.scala:364)
+[2026-05-18T18:39:18.756+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.DataFrameWriter.save(DataFrameWriter.scala:243)
+[2026-05-18T18:39:18.756+0000] {subprocess.py:93} INFO - 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[2026-05-18T18:39:18.756+0000] {subprocess.py:93} INFO - 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[2026-05-18T18:39:18.756+0000] {subprocess.py:93} INFO - 	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[2026-05-18T18:39:18.756+0000] {subprocess.py:93} INFO - 	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+[2026-05-18T18:39:18.756+0000] {subprocess.py:93} INFO - 	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+[2026-05-18T18:39:18.756+0000] {subprocess.py:93} INFO - 	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+[2026-05-18T18:39:18.756+0000] {subprocess.py:93} INFO - 	at py4j.Gateway.invoke(Gateway.java:282)
+[2026-05-18T18:39:18.756+0000] {subprocess.py:93} INFO - 	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+[2026-05-18T18:39:18.756+0000] {subprocess.py:93} INFO - 	at py4j.commands.CallCommand.execute(CallCommand.java:79)
+[2026-05-18T18:39:18.756+0000] {subprocess.py:93} INFO - 	at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)
+[2026-05-18T18:39:18.756+0000] {subprocess.py:93} INFO - 	at py4j.ClientServerConnection.run(ClientServerConnection.java:106)
+[2026-05-18T18:39:18.756+0000] {subprocess.py:93} INFO - 	at java.base/java.lang.Thread.run(Thread.java:840)
+[2026-05-18T18:39:18.756+0000] {subprocess.py:93} INFO - Caused by: java.lang.ClassNotFoundException: Class org.apache.hadoop.fs.s3a.S3AFileSystem not found
+[2026-05-18T18:39:18.756+0000] {subprocess.py:93} INFO - 	at org.apache.hadoop.conf.Configuration.getClassByName(Configuration.java:2592)
+[2026-05-18T18:39:18.757+0000] {subprocess.py:93} INFO - 	at org.apache.hadoop.conf.Configuration.getClass(Configuration.java:2686)
+[2026-05-18T18:39:18.757+0000] {subprocess.py:93} INFO - 	... 24 more
+[2026-05-18T18:39:18.757+0000] {subprocess.py:93} INFO - 
+[2026-05-18T18:39:18.757+0000] {subprocess.py:93} INFO - Traceback (most recent call last):
+[2026-05-18T18:39:18.757+0000] {subprocess.py:93} INFO -   File "/opt/***/spark/jobs/pg_to_s3_transfer.py", line 21, in <module>
+[2026-05-18T18:39:18.757+0000] {subprocess.py:93} INFO -     write_table_to_s3(df, bucket="spark-data", path="wells_data/", file_format="parquet", mode="overwrite")
+[2026-05-18T18:39:18.757+0000] {subprocess.py:93} INFO -   File "/opt/***/spark/common/spark_common.py", line 127, in write_table_to_s3
+[2026-05-18T18:39:18.757+0000] {subprocess.py:93} INFO -     writer.save(s3_path)
+[2026-05-18T18:39:18.757+0000] {subprocess.py:93} INFO -   File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/readwriter.py", line 1463, in save
+[2026-05-18T18:39:18.757+0000] {subprocess.py:93} INFO -     self._jwrite.save(path)
+[2026-05-18T18:39:18.757+0000] {subprocess.py:93} INFO -   File "/opt/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/java_gateway.py", line 1322, in __call__
+[2026-05-18T18:39:18.757+0000] {subprocess.py:93} INFO -     return_value = get_return_value(
+[2026-05-18T18:39:18.757+0000] {subprocess.py:93} INFO -                    ^^^^^^^^^^^^^^^^^
+[2026-05-18T18:39:18.757+0000] {subprocess.py:93} INFO -   File "/opt/spark/python/lib/pyspark.zip/pyspark/errors/exceptions/captured.py", line 179, in deco
+[2026-05-18T18:39:18.757+0000] {subprocess.py:93} INFO -     return f(*a, **kw)
+[2026-05-18T18:39:18.757+0000] {subprocess.py:93} INFO -            ^^^^^^^^^^^
+[2026-05-18T18:39:18.758+0000] {subprocess.py:93} INFO -   File "/opt/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/protocol.py", line 326, in get_return_value
+[2026-05-18T18:39:18.758+0000] {subprocess.py:93} INFO -     raise Py4JJavaError(
+[2026-05-18T18:39:18.758+0000] {subprocess.py:93} INFO - py4j.protocol.Py4JJavaError: An error occurred while calling o63.save.
+[2026-05-18T18:39:18.758+0000] {subprocess.py:93} INFO - : java.lang.RuntimeException: java.lang.ClassNotFoundException: Class org.apache.hadoop.fs.s3a.S3AFileSystem not found
+[2026-05-18T18:39:18.758+0000] {subprocess.py:93} INFO - 	at org.apache.hadoop.conf.Configuration.getClass(Configuration.java:2688)
+[2026-05-18T18:39:18.758+0000] {subprocess.py:93} INFO - 	at org.apache.hadoop.fs.FileSystem.getFileSystemClass(FileSystem.java:3431)
+[2026-05-18T18:39:18.758+0000] {subprocess.py:93} INFO - 	at org.apache.hadoop.fs.FileSystem.createFileSystem(FileSystem.java:3466)
+[2026-05-18T18:39:18.758+0000] {subprocess.py:93} INFO - 	at org.apache.hadoop.fs.FileSystem.access$300(FileSystem.java:174)
+[2026-05-18T18:39:18.758+0000] {subprocess.py:93} INFO - 	at org.apache.hadoop.fs.FileSystem$Cache.getInternal(FileSystem.java:3574)
+[2026-05-18T18:39:18.758+0000] {subprocess.py:93} INFO - 	at org.apache.hadoop.fs.FileSystem$Cache.get(FileSystem.java:3521)
+[2026-05-18T18:39:18.758+0000] {subprocess.py:93} INFO - 	at org.apache.hadoop.fs.FileSystem.get(FileSystem.java:540)
+[2026-05-18T18:39:18.758+0000] {subprocess.py:93} INFO - 	at org.apache.hadoop.fs.Path.getFileSystem(Path.java:365)
+[2026-05-18T18:39:18.758+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.datasources.DataSource.planForWritingFileFormat(DataSource.scala:454)
+[2026-05-18T18:39:18.758+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.datasources.DataSource.planForWriting(DataSource.scala:530)
+[2026-05-18T18:39:18.758+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.DataFrameWriter.saveToV1Source(DataFrameWriter.scala:391)
+[2026-05-18T18:39:18.758+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.DataFrameWriter.saveInternal(DataFrameWriter.scala:364)
+[2026-05-18T18:39:18.758+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.DataFrameWriter.save(DataFrameWriter.scala:243)
+[2026-05-18T18:39:18.758+0000] {subprocess.py:93} INFO - 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[2026-05-18T18:39:18.758+0000] {subprocess.py:93} INFO - 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[2026-05-18T18:39:18.758+0000] {subprocess.py:93} INFO - 	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[2026-05-18T18:39:18.758+0000] {subprocess.py:93} INFO - 	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+[2026-05-18T18:39:18.759+0000] {subprocess.py:93} INFO - 	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+[2026-05-18T18:39:18.759+0000] {subprocess.py:93} INFO - 	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+[2026-05-18T18:39:18.759+0000] {subprocess.py:93} INFO - 	at py4j.Gateway.invoke(Gateway.java:282)
+[2026-05-18T18:39:18.759+0000] {subprocess.py:93} INFO - 	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+[2026-05-18T18:39:18.759+0000] {subprocess.py:93} INFO - 	at py4j.commands.CallCommand.execute(CallCommand.java:79)
+[2026-05-18T18:39:18.759+0000] {subprocess.py:93} INFO - 	at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)
+[2026-05-18T18:39:18.759+0000] {subprocess.py:93} INFO - 	at py4j.ClientServerConnection.run(ClientServerConnection.java:106)
+[2026-05-18T18:39:18.759+0000] {subprocess.py:93} INFO - 	at java.base/java.lang.Thread.run(Thread.java:840)
+[2026-05-18T18:39:18.759+0000] {subprocess.py:93} INFO - Caused by: java.lang.ClassNotFoundException: Class org.apache.hadoop.fs.s3a.S3AFileSystem not found
+[2026-05-18T18:39:18.759+0000] {subprocess.py:93} INFO - 	at org.apache.hadoop.conf.Configuration.getClassByName(Configuration.java:2592)
+[2026-05-18T18:39:18.759+0000] {subprocess.py:93} INFO - 	at org.apache.hadoop.conf.Configuration.getClass(Configuration.java:2686)
+[2026-05-18T18:39:18.759+0000] {subprocess.py:93} INFO - 	... 24 more
+[2026-05-18T18:39:18.759+0000] {subprocess.py:93} INFO - 
+[2026-05-18T18:39:18.759+0000] {subprocess.py:93} INFO - [[34m2026-05-18T18:39:18.751+0000[0m] {[34mclientserver.py:[0m543} INFO[0m - Closing down clientserver connection[0m
+[2026-05-18T18:39:18.906+0000] {subprocess.py:97} INFO - Command exited with return code 1
+[2026-05-18T18:39:18.911+0000] {taskinstance.py:2698} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 433, in _execute_task
+    result = execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/bash.py", line 212, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
+[2026-05-18T18:39:18.913+0000] {taskinstance.py:1138} INFO - Marking task as FAILED. dag_id=pg_to_s3, task_id=build_orders_mart, execution_date=20260518T183915, start_date=20260518T183915, end_date=20260518T183918
+[2026-05-18T18:39:18.918+0000] {standard_task_runner.py:107} ERROR - Failed to execute job 12 for task build_orders_mart (Bash command failed. The command returned a non-zero exit code 1.; 894)
+[2026-05-18T18:39:18.931+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 1
+[2026-05-18T18:39:18.939+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check
